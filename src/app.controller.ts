@@ -1,9 +1,17 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
+import { AppService } from './app.service';
 
-@Controller()
+@Controller('users')
 export class AppController {
+  constructor(private readonly appService: AppService) {}
+
   @Get()
-  getHello(): string {
-    return 'NestJS on Vercel 🚀';
+  getAll() {
+    return this.appService.getUsers();
+  }
+
+  @Post()
+  create(@Body() body: { name: string; email: string }) {
+    return this.appService.createUser(body.name, body.email);
   }
 }
